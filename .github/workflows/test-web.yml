@@ -17,6 +17,11 @@ on:
         required: false
         default: false
         type: boolean
+      RUN_BACKEND_TESTS:
+        description: "Run dotnet test in the testing-backend job. Set to false when build-test-publish.yml already runs the .NET tests."
+        required: false
+        default: true
+        type: boolean
     secrets:
       PRIVATE_NUGET_USERNAME:
         required: true
@@ -25,6 +30,7 @@ on:
 
 jobs:
   testing-backend:
+    if: ${{ inputs.RUN_BACKEND_TESTS }}
     runs-on: ubuntu-latest
     env:
       PRIVATE_NUGET_USERNAME: ${{ secrets.PRIVATE_NUGET_USERNAME }}
