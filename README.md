@@ -7,12 +7,12 @@ Shared GitHub Actions workflows for the gv-energy .NET repositories. Callers ref
 |---|---|---|
 | `build-test-publish.yml` | services (new pipeline) | Compiles once, runs the tests on that build, publishes every component and bakes the images from the published output |
 | `test.yml` + `publish.yml` | services (old pipeline) | `test.yml` builds and tests; `publish.yml` builds each component again inside an SDK container |
-| `test-web.yml` | backoffice, caps-online, shop-app | Backend tests plus the ClientApp unit tests (and optionally Playwright e2e) |
+| `test-web.yml` | backoffice, caps-online, shop-app | ClientApp unit tests (and optionally Playwright e2e). Frontend only: these repos run their .NET tests in `build-test-publish.yml` |
 | `publish-library.yml` | core, contract and messaging repos | Packs and pushes NuGet packages with the GitVersion version |
 
 ## .NET SDK versions
 
-Every workflow writes a `global.json` that pins the SDK to the highest version it installed,
+Every .NET workflow writes a `global.json` that pins the SDK to the highest version it installed,
 unless the repository already has one. This keeps a repository off the SDK that the runner
 image preinstalls (e.g. SDK 11), which has changed compiled output before.
 
@@ -24,7 +24,6 @@ had. A repository opts in by passing `DOTNET_VERSIONS`, a newline-separated list
 |---|---|---|
 | `build-test-publish.yml` | `DOTNET_VERSIONS` | `9.x` |
 | `test.yml` | `DOTNET_VERSIONS` (replaces `USE_DOTNET_7` and the fixed 6/7/8/9 steps) | empty: legacy steps |
-| `test-web.yml` | `DOTNET_VERSIONS` (replaces `USE_DOTNET_7` and the fixed 6/7/8/9 steps) | empty: legacy steps |
 | `publish-library.yml` | `DOTNET_VERSIONS` | `8.x` and `9.x` |
 
 The highest version in the list is the SDK that builds; the lower ones only provide their
